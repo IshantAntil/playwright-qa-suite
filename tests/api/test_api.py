@@ -39,3 +39,12 @@ def test_get_single_user_returns_contact_fields():
 def test_get_missing_user_returns_404():
     status, _ = _get_json("/users/99999")
     assert status == 404
+
+
+@pytest.mark.api
+def test_get_users_returns_unique_ids_and_emails():
+    status, data = _get_json("/users")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert len({user["id"] for user in data}) == len(data)
+    assert all("@" in user["email"] for user in data)
