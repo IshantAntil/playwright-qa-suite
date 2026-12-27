@@ -1,0 +1,41 @@
+"""API tests for the JSONPlaceholder users endpoint.
+
+Uses only the Python standard library so the file runs standalone
+with pytest, without extra fixtures or dependencies.
+"""
+
+import json
+import urllib.error
+import urllib.request
+
+import pytest
+
+API_BASE_URL = "https://jsonplaceholder.typicode.com"
+
+
+def _get_json(path):
+    request = urllib.request.Request(
+        f"{API_BASE_URL}{path}", headers={"Accept": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            return response.status, json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        return error.code, None
+
+
+@pytest.mark.api
+def test_get_single_user_returns_contact_fields():
+    status, data = _get_json("/users/1")
+    assert status == 200
+    assert data["id"] == 1
+    assert isinstance(data["name"], str) and data["name"]
+    assert "@" in data["email"]
+    assert isinstance(data["address"], dict)
+    assert data["address"]["city"]
+
+
+@pytest.mark.api
+def test_get_missing_user_returns_404():
+    status, _ = _get_json("/users/99999")
+    assert status == 404
