@@ -62,6 +62,16 @@ def test_get_posts_filtered_by_user():
 
 
 
+@pytest.mark.api
+def test_get_photos_filtered_by_album():
+    status, data = _get_json("/photos?albumId=1")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert all(photo["albumId"] == 1 for photo in data)
+    assert all(photo["url"].startswith("http") for photo in data)
+    assert all(photo["thumbnailUrl"].startswith("http") for photo in data)
+
+
 
 
 
