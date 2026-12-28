@@ -83,3 +83,13 @@ def test_get_todos_filtered_by_user():
     assert isinstance(data, list) and data
     assert all(todo["userId"] == 1 for todo in data)
     assert all(isinstance(todo["completed"], bool) for todo in data)
+
+
+
+@pytest.mark.api
+def test_get_albums_filtered_by_user():
+    status, data = _get_json("/albums?userId=2")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert all(album["userId"] == 2 for album in data)
+    assert all(album["title"] for album in data)
