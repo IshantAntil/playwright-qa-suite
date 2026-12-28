@@ -48,3 +48,18 @@ def test_get_users_returns_unique_ids_and_emails():
     assert isinstance(data, list) and data
     assert len({user["id"] for user in data}) == len(data)
     assert all("@" in user["email"] for user in data)
+
+@pytest.mark.api
+def test_get_posts_filtered_by_user():
+    status, data = _get_json("/posts?userId=1")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert all(post["userId"] == 1 for post in data)
+    assert all(post["title"] and post["body"] for post in data)
+
+
+
+
+
+
+
