@@ -73,3 +73,13 @@ def test_get_comments_for_post_belong_to_post():
     assert isinstance(data, list) and data
     assert all(comment["postId"] == 1 for comment in data)
     assert all("@" in comment["email"] for comment in data)
+
+
+
+@pytest.mark.api
+def test_get_todos_filtered_by_user():
+    status, data = _get_json("/todos?userId=1")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert all(todo["userId"] == 1 for todo in data)
+    assert all(isinstance(todo["completed"], bool) for todo in data)
