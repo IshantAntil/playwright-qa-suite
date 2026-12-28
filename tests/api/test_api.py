@@ -63,3 +63,13 @@ def test_get_posts_filtered_by_user():
 
 
 
+
+
+
+@pytest.mark.api
+def test_get_comments_for_post_belong_to_post():
+    status, data = _get_json("/posts/1/comments")
+    assert status == 200
+    assert isinstance(data, list) and data
+    assert all(comment["postId"] == 1 for comment in data)
+    assert all("@" in comment["email"] for comment in data)
