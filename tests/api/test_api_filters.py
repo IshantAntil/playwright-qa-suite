@@ -33,3 +33,15 @@ def test_post_comments_belong_to_that_post(playwright):
     assert comments
     assert all(comment["postId"] == 1 for comment in comments)
     assert all("@" in comment["email"] for comment in comments)
+
+
+
+def test_nested_user_albums_belong_to_that_user(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/1/albums")
+
+    assert response.ok
+    albums = response.json()
+    assert albums
+    assert all(album["userId"] == 1 for album in albums)
+    assert all(album["title"] for album in albums)
