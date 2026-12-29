@@ -1,0 +1,25 @@
+from playwright.sync_api import APIRequestContext
+
+BASE_URL = "https://jsonplaceholder.typicode.com"
+
+
+def test_incomplete_todos_are_all_unfinished(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/todos", params={"completed": "false"})
+
+    assert response.ok
+    todos = response.json()
+    assert todos
+    assert all(todo["completed"] is False for todo in todos)
+    assert all("title" in todo and "userId" in todo for todo in todos)
+
+
+def test_nested_user_posts_belong_to_that_user(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/1/posts")
+
+    assert response.ok
+    posts = response.json()
+    assert posts
+    assert all(post["userId"] == 1 for post in posts)
+    assert all(post["title"] and post["body"] for post in posts)
