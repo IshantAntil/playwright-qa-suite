@@ -45,3 +45,16 @@ def test_nested_user_albums_belong_to_that_user(playwright):
     assert albums
     assert all(album["userId"] == 1 for album in albums)
     assert all(album["title"] for album in albums)
+
+
+
+def test_album_photos_belong_to_that_album(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/albums/1/photos")
+
+    assert response.ok
+    photos = response.json()
+
+    assert photos
+    assert all(photo["albumId"] == 1 for photo in photos)
+    assert all(photo["url"] and photo["thumbnailUrl"] for photo in photos)
