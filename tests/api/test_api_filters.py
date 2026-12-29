@@ -66,3 +66,13 @@ def test_unknown_user_posts_returns_empty_list(playwright):
 
     assert response.status == 200
     assert response.json() == []
+
+
+
+def test_todos_filtered_by_user_and_completed_together(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/todos", params={"userId": "1", "completed": "true"})
+    assert response.ok
+    todos = response.json()
+    assert todos
+    assert all(todo["userId"] == 1 and todo["completed"] is True for todo in todos)
