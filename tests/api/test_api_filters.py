@@ -58,3 +58,11 @@ def test_album_photos_belong_to_that_album(playwright):
     assert photos
     assert all(photo["albumId"] == 1 for photo in photos)
     assert all(photo["url"] and photo["thumbnailUrl"] for photo in photos)
+
+
+def test_unknown_user_posts_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/9999/posts")
+
+    assert response.status == 200
+    assert response.json() == []
