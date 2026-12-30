@@ -76,3 +76,14 @@ def test_todos_filtered_by_user_and_completed_together(playwright):
     todos = response.json()
     assert todos
     assert all(todo["userId"] == 1 and todo["completed"] is True for todo in todos)
+
+
+
+def test_posts_filtered_by_user_query_param(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/posts", params={"userId": "2"})
+    assert response.ok
+    posts = response.json()
+    assert posts
+    assert all(post["userId"] == 2 for post in posts)
+    assert len({post["id"] for post in posts}) == len(posts)
