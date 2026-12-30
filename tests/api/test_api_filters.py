@@ -87,3 +87,14 @@ def test_posts_filtered_by_user_query_param(playwright):
     assert posts
     assert all(post["userId"] == 2 for post in posts)
     assert len({post["id"] for post in posts}) == len(posts)
+
+
+
+def test_comments_filtered_by_post_query_param(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/comments", params={"postId": "2"})
+    assert response.ok
+    comments = response.json()
+    assert comments
+    assert all(comment["postId"] == 2 for comment in comments)
+    assert all(comment["body"] for comment in comments)
