@@ -109,3 +109,13 @@ def test_albums_filtered_by_user_query_param(playwright):
     assert albums
     assert all(album["userId"] == 2 for album in albums)
     assert all(album["title"] for album in albums)
+
+
+
+def test_photos_filtered_by_album_query_param(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/photos", params={"albumId": "2"})
+    assert response.ok
+    photos = response.json()
+    assert photos
+    assert all(photo["albumId"] == 2 for photo in photos)
