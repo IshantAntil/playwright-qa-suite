@@ -132,3 +132,23 @@ def test_users_filtered_by_username_returns_one_user(playwright):
     assert users[0]["id"] == 1
     assert users[0]["username"] == "Bret"
     assert "@" in users[0]["email"]
+
+
+def test_nested_user_todos_belong_to_that_user(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/2/todos")
+
+    assert response.ok
+    todos = response.json()
+    assert todos
+    assert all(todo["userId"] == 2 for todo in todos)
+    assert all(isinstance(todo["completed"], bool) for todo in todos)
+    assert len({todo["id"] for todo in todos}) == len(todos)
+
+
+
+
+
+
+
+
