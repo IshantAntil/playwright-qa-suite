@@ -161,3 +161,12 @@ def test_photos_for_unknown_album_returns_empty_list(playwright):
 
     assert response.ok
     assert response.json() == []
+
+
+
+def test_comments_for_unknown_post_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/posts/99999/comments")
+
+    assert response.ok
+    assert response.json() == []
