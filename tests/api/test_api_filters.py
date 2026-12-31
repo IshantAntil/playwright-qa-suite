@@ -152,3 +152,12 @@ def test_nested_user_todos_belong_to_that_user(playwright):
 
 
 
+
+
+
+def test_photos_for_unknown_album_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/albums/99999/photos")
+
+    assert response.ok
+    assert response.json() == []
