@@ -238,3 +238,15 @@ def test_photos_filtered_by_unknown_album_returns_empty_list(playwright):
     response = request.get(f"{BASE_URL}/photos", params={"albumId": 99999})
     assert response.ok
     assert response.json() == []
+
+
+
+def test_users_filtered_by_email_returns_one_user(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(
+        f"{BASE_URL}/users", params={"email": "Sincere@april.biz"}
+    )
+    assert response.ok
+    users = response.json()
+    assert len(users) == 1
+    assert users[0]["username"] == "Bret"
