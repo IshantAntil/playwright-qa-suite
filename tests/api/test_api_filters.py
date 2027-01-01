@@ -170,3 +170,15 @@ def test_comments_for_unknown_post_returns_empty_list(playwright):
 
     assert response.ok
     assert response.json() == []
+
+
+def test_todos_for_unknown_user_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/99999/todos")
+
+    assert response.ok
+    assert response.json() == []
+
+
+
+
