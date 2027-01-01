@@ -182,3 +182,11 @@ def test_todos_for_unknown_user_returns_empty_list(playwright):
 
 
 
+
+
+def test_albums_for_unknown_user_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users/99999/albums")
+
+    assert response.ok
+    assert response.json() == []
