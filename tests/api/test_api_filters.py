@@ -231,3 +231,10 @@ def test_user_todo_completion_counts_add_up(playwright):
     assert len(completed_response.json()) + len(incomplete_response.json()) == len(
         all_response.json()
     )
+
+
+def test_photos_filtered_by_unknown_album_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/photos", params={"albumId": 99999})
+    assert response.ok
+    assert response.json() == []
