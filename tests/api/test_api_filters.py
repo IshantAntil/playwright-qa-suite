@@ -212,3 +212,22 @@ def test_completed_todos_are_all_completed(playwright):
     todos = response.json()
     assert todos
     assert all(todo["completed"] is True for todo in todos)
+
+
+
+def test_user_todo_completion_counts_add_up(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    all_response = request.get(f"{BASE_URL}/users/1/todos")
+    completed_response = request.get(
+        f"{BASE_URL}/todos", params={"userId": 1, "completed": "true"}
+    )
+    incomplete_response = request.get(
+        f"{BASE_URL}/todos", params={"userId": 1, "completed": "false"}
+    )
+
+    assert all_response.ok
+    assert completed_response.ok
+    assert incomplete_response.ok
+    assert len(completed_response.json()) + len(incomplete_response.json()) == len(
+        all_response.json()
+    )
