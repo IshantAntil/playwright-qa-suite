@@ -201,3 +201,14 @@ def test_users_filtered_by_unknown_username_returns_empty_list(playwright):
 
     assert response.ok
     assert response.json() == []
+
+
+
+def test_completed_todos_are_all_completed(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/todos", params={"completed": "true"})
+
+    assert response.ok
+    todos = response.json()
+    assert todos
+    assert all(todo["completed"] is True for todo in todos)
