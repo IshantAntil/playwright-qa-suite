@@ -190,3 +190,14 @@ def test_albums_for_unknown_user_returns_empty_list(playwright):
 
     assert response.ok
     assert response.json() == []
+
+
+
+def test_users_filtered_by_unknown_username_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(
+        f"{BASE_URL}/users", params={"username": "no-such-user-xyz"}
+    )
+
+    assert response.ok
+    assert response.json() == []
