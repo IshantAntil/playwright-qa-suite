@@ -283,3 +283,27 @@ def test_all_post_ids_are_unique(playwright):
     posts = response.json()
     post_ids = [post["id"] for post in posts]
     assert len(post_ids) == len(set(post_ids))
+
+
+def test_all_user_ids_are_unique(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/users")
+    assert response.ok
+    users = response.json()
+    assert len(users) > 0
+    user_ids = [user["id"] for user in users]
+    assert len(user_ids) == len(set(user_ids))
+    for user in users:
+        assert user["username"]
+        assert "@" in user["email"]
+
+
+
+
+
+
+
+
+
+
+
