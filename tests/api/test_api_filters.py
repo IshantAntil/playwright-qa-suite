@@ -307,3 +307,14 @@ def test_all_user_ids_are_unique(playwright):
 
 
 
+
+
+def test_all_album_ids_are_unique(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/albums")
+    assert response.ok
+    albums = response.json()
+    assert len(albums) > 0
+    album_ids = [album["id"] for album in albums]
+    assert len(album_ids) == len(set(album_ids))
+    assert all(album["title"] for album in albums)
