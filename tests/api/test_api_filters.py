@@ -273,3 +273,13 @@ def test_todos_filtered_by_unknown_user_returns_empty_list(playwright):
     response = request.get(f"{BASE_URL}/todos", params={"userId": 99999})
     assert response.ok
     assert response.json() == []
+
+
+
+def test_all_post_ids_are_unique(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/posts")
+    assert response.ok
+    posts = response.json()
+    post_ids = [post["id"] for post in posts]
+    assert len(post_ids) == len(set(post_ids))
