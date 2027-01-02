@@ -250,3 +250,18 @@ def test_users_filtered_by_email_returns_one_user(playwright):
     users = response.json()
     assert len(users) == 1
     assert users[0]["username"] == "Bret"
+
+
+
+def test_comments_filtered_by_unknown_post_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/comments", params={"postId": 99999})
+    assert response.ok
+    assert response.json() == []
+
+
+def test_albums_filtered_by_unknown_user_returns_empty_list(playwright):
+    request: APIRequestContext = playwright.request.new_context()
+    response = request.get(f"{BASE_URL}/albums", params={"userId": 99999})
+    assert response.ok
+    assert response.json() == []
